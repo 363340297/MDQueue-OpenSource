@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDQueue · 我的任务</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect width="32" height="32" rx="9" fill="#006d63"/>
+    <path d="M8 22V10l8 8 8-8v12" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16" cy="23" r="1.7" fill="#a4f6cf"/></svg>MDQueue</div>
+  <span id="mode" class="pill">正在连接</span>
+  <div class="identity"><span id="who"></span><button id="signout" class="quiet" hidden>退出登录</button></div>
+</div></header>
+<main class="wrap">
+<p id="status" role="status" aria-live="polite"></p>
+<section id="login" class="card narrow">
+  <h1>登录工作区</h1>
+  <p id="intro"></p>
+  <form id="signin" method="post">
+    <label>账号<input name="name" required maxlength="32" autocomplete="username"></label>
+    <label>密码<input type="password" name="passphrase" required autocomplete="current-password"></label>
+    <button disabled>登录</button>
+  </form>
+  <p class="note">首次使用请向管理员领取账号。刷新页面后需要重新登录。</p>
+</section>
+<div id="dashboard" hidden>
+  <div class="bar heading"><h1>我的任务</h1>
+    <a class="skip" href="#summary">查看队列</a>
+    <button id="people" hidden class="quiet">管理成员</button>
+    <button id="refresh" class="quiet">刷新</button>
+  </div>
+  <section id="management" class="card" hidden>
+    <div class="bar"><h2>成员管理</h2><button id="close" class="quiet">收起</button></div>
+    <p>账号用小写字母开头，长度 3–32 位，可含数字、下划线和短横线。管理员仅管理账号，无法查看成员的任务。</p>
+    <form id="member" method="post">
+      <label>新账号<input name="name" required pattern="[a-z][a-z0-9_\-]{2,31}" autocomplete="off"></label>
+      <label>初始密码<input name="passphrase" type="password" minlength="15" required placeholder="至少 15 个字符" autocomplete="new-password"></label>
+      <button>创建成员</button>
+    </form>
+    <div id="members"></div>
+  </section>
+  <div class="grid">
+    <section class="card submit">
+      <h2>新建任务</h2>
+      <p id="hint"></p>
+      <form id="newtask" method="post">
+        <label>任务名称<input name="label" placeholder="例如 氩气测试 01" maxlength="48" required autocomplete="off"></label>
+        <div id="inputfields" hidden>
+          <label>已校验的 TPR<select id="inputs" name="input_id"></select></label>
+          <small id="metadata"></small>
+        </div>
+        <label id="samplefield">计算样例<select name="sample">
+          <option value="quick">短测试 · 2,000 步</option>
+          <option value="standard">标准测试 · 200,000 步</option>
+        </select></label>
+        <div id="demofields">
+          <label id="stepfield">总步数<input type="number" name="steps" min="1" max="10000000" value="1000" required></label>
+          <label>优先级<select name="priority"><option value="normal">普通任务</option><option value="exploration">低优先级探索</option></select></label>
+        </div>
+        <p class="note" id="check" aria-live="polite"></p>
+        <button id="enqueue">提交排队</button>
+      </form>
+      <details><summary>提交后怎么运行？</summary><p id="help"></p></details>
+    </section>
+    <section class="queue">
+      <div class="metrics" id="summary">
+        <div><small>进行中</small><strong id="active">0</strong></div>
+        <div><small>排队中</small><strong id="waiting">0</strong></div>
+        <div><small>已完成</small><strong id="done">0</strong></div>
+        <div><small>需关注</small><strong id="review">0</strong></div>
+      </div>
+      <div class="bar listing"><h2>任务记录</h2><small id="stamp"></small></div>
+      <div id="rows"></div>
+      <div class="card empty" id="empty"><h3>还没有任务</h3><p>填写任务名称并提交后，可以在这里查看进度和结果。</p></div>
+    </section>
+  </div>
+</div>
+<details id="examples" class="card" hidden>
+  <summary>查看让行与续跑示例 · 历史回放</summary>
+  <p>根据隔离试验整理，非实时，不计入我的任务。示例只展示先后顺序和已核实的步数。</p>
+  <div class="bar" id="cases"></div>
+  <ol id="events"></ol>
+</details>
+</main>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "enabled": false,
+  "node": "cpuone",
+  "cluster": "cpuq",
+  "users": {"ctl": 21001, "a": 21002, "b": 21003},
+  "lead": "b",
+  "run": "REPLACE_WITH_NEW_UUID4",
+  "gmx": "/opt/gromacs/bin/gmx",
+  "pin": "REPLACE_WITH_GMX_SHA256",
+  "image": "REPLACE_WITH_NODE_IMAGE_SHA256",
+  "minutes": 8,
+  "limits": {"atoms": 4096, "steps": 2000000, "atom_steps": 200000000, "jobs": 64}
+}

@@ -1,0 +1,100 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#163039;background:#f4f7f8;--line:#dbe5e7;--muted:#526973;--teal:#006d63}
+body,h1,h2,h3,p{margin:0}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{max-width:1136px;width:92%;margin:auto}
+.bar,.brand,.identity{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .bar{padding:16px 0}
+.brand{font-size:21px;letter-spacing:-.5px;font-weight:750;gap:9px}
+.identity{margin-left:auto;overflow-wrap:anywhere}
+h1{font-size:26px;line-height:1.3}
+h2{font-size:18px}
+h3{font-size:16px;overflow-wrap:anywhere}
+p,small,.note,summary{color:var(--muted);font-size:14px}
+p{margin:8px 0 16px}
+.note{font-size:13px;margin:12px 0 0}
+:focus-visible{outline:3px solid #76cdbf;outline-offset:2px}
+input,select,button{font:inherit;min-height:42px;border-radius:8px}
+input,select{width:100%;min-width:0;padding:8px 11px;background:white;color:#163039;border:1px solid #bbcccf;margin-top:6px}
+label{display:block;font-weight:550;font-size:14px;margin:16px 0 0;min-width:0}
+button{background:var(--teal);color:white;border:1px solid transparent;padding:7px 16px;cursor:pointer;font-weight:600}
+button:hover{background:#005a52}
+button:disabled{opacity:.6;cursor:wait}
+.quiet{background:white;border-color:#cfdddf;color:#155d59;min-height:34px;padding:6px 12px;font-size:14px}
+.quiet:hover{background:#eff8f6}
+#status{margin:16px 0;overflow-wrap:anywhere;color:#00564d}
+#status.error,.bad{color:#983627}
+#status:not(:empty){padding:10px 16px;background:white;border-left:3px solid currentColor}
+.card,.metrics{border:1px solid var(--line);border-radius:14px;background:white;box-shadow:0 2px 5px #143f4904;padding:24px}
+.narrow{max-width:410px;margin:10vh auto;padding:32px}
+.narrow button,.submit form button{width:100%;margin-top:20px}
+.narrow .note{margin-top:20px}
+.heading{margin:28px 0 20px}
+.heading h1,.bar h2,.bar h3{margin-right:auto}
+.grid{display:grid;grid-template-columns:minmax(265px,31%) minmax(0,1fr);gap:24px;align-items:start;padding-bottom:48px}
+#management{margin-bottom:20px}
+#member{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:14px;margin:0 0 20px}
+#member label{margin:0}
+#members .bar{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#members button{margin-left:auto}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0}
+.metrics>div{padding-left:18%;border-left:1px solid var(--line)}
+.metrics>div:first-child{border:0}
+strong{display:block;font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums}
+#active{color:var(--teal)}
+.listing{margin:22px 0 12px}
+.empty{text-align:center;padding:48px 22px}
+.empty p{margin:6px auto 0}
+.pill{display:inline-block;font-size:13px;color:#415864;background:#eef3f5;border-radius:6px;padding:3px 9px;font-weight:600}
+.good{color:#086054;background:#dcf4eb}
+.live{color:#135991;background:#e5f2ff}
+.warn{color:#855000;background:#fff0d4}
+.bad{background:#ffebe8;color:#983627}
+.job{padding:18px 21px;margin-bottom:12px;overflow-wrap:anywhere}
+.job p{margin:5px 0}
+.job h3{max-width:100%}
+.job .bar+small{display:block;margin:6px 0}
+progress{width:100%;height:9px;margin:10px 0 6px;accent-color:var(--teal);border:0;border-radius:8px;overflow:hidden;background:#eaf0f1}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+summary{cursor:pointer;color:#13625b}
+details p{margin:8px 0 0}
+code{display:block;font-size:12px;overflow-wrap:anywhere;color:var(--muted);margin:3px 0}
+.skip{display:none}
+#summary{scroll-margin-top:12px}
+@media(max-width:730px){
+ .skip{display:inline;color:var(--teal);font-size:14px}
+ .heading{gap:7px}
+ .heading button{padding:5px 9px}
+ .heading h1{font-size:20px}
+ .brand{font-size:18px}
+ .brand svg{width:26px;height:26px}
+ .identity{gap:6px}
+ .identity .quiet{padding:4px 8px}
+ header .bar{padding:11px 0}
+ .narrow p{font-size:13px}
+ .submit p{margin:6px 0 10px}
+ .submit label{margin-top:10px}
+ .submit form button{margin-top:12px}
+ .grid,#member{grid-template-columns:1fr;gap:16px}
+ .wrap{width:92%}
+ .narrow{margin:5vh auto}
+ .card{padding:18px}
+ .heading{margin:16px 0}
+ h1{font-size:22px}
+ .metrics>div{padding-left:11%}
+ .bar{gap:8px}
+ .identity:not(:empty){justify-content:flex-end}
+ #who{font-size:13px}
+ small{font-size:13px}
+ .pill{font-size:12px}
+}
+.job.explore{border-left:4px solid #7565b8}
+.job .receipt{font-size:15px;font-weight:600;color:#145662}
+.job .checkpoint{padding:9px 12px;border-radius:7px;background:#f5f2ff;color:#513e84}
+.job small{display:block;margin:4px 0;font-variant-numeric:tabular-nums}
+#examples{margin:14px auto 32px;max-width:740px}
+#examples summary{font-weight:600;font-size:16px}
+#cases button[aria-pressed=true]{background:#006d63;color:#fff}
+#events{margin:14px 0 0;padding-left:23px}
+#events li{padding:6px 0 6px 5px}

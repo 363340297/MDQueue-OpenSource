@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mdqueue-core"
+version = "0.0.1"
+description = "MDQueue CPU preview tools for observing and verifying Slurm and GROMACS jobs"
+license = {file = "LICENSE"}
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+ai = ["mcp==1.30.0"]
+
+[project.scripts]
+mdqueue-ai = "mdqueue_core.ai_cli:main"
+mdqueue-mcp = "mdqueue_core.ai_stdio:main"
+mdqueue-tpr = "mdqueue_core.intake:main"
+mdqueue-samples = "mdqueue_core.samples:main"
+mdqueue-core = "mdqueue_core.__main__:main"
+mdqueue-demo = "mdqueue_core.local_demo:main"
+
+[tool.setuptools]
+license-files = ["LICENSE", "NOTICES.md"]
+
+[tool.setuptools.packages.find]
+include = ["mdqueue_core*"]
+
+[tool.setuptools.package-data]
+mdqueue_core = ["argon.json", "ui/*.html", "ui/*.css", "ui/*.js"]
